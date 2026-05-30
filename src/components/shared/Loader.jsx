@@ -1,16 +1,12 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, Cpu, Terminal, TrendingUp, Compass } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ShieldCheck, Cpu, Terminal, Compass } from "lucide-react";
 
-interface LoaderProps {
-  onComplete: () => void;
-}
-
-export default function Loader({ onComplete }: LoaderProps) {
+export default function Loader({ onComplete }) {
   const [phase, setPhase] = useState(1);
-  const [telemetry, setTelemetry] = useState<string[]>([]);
+  const [telemetry, setTelemetry] = useState([]);
   const [confidence, setConfidence] = useState(0);
 
   // Sequence timings
@@ -38,20 +34,23 @@ export default function Loader({ onComplete }: LoaderProps) {
   useEffect(() => {
     if (phase >= 2) {
       const logs = [
-        'INITIALIZING TELEMETRY STREAMS...',
-        'CONNECTING SEC EDGAR DB ROUTERS...',
-        'PULLING 10-K / 10-Q SEMANTIC NODES...',
-        'SCANNING AAPL SENTIMENT GRADIENTS...',
-        'COMPUTING BLACKWELL ORDERS SKEW...',
-        'COMPILING VOLATILITY EXPECTED SHIFTS...',
-        'SYNCHRONIZING PORTFOLIO LIQUIDITY...',
-        'YIELDING PREDICTION SIGNALS FOR J-Q6...',
+        "INITIALIZING TELEMETRY STREAMS...",
+        "CONNECTING SEC EDGAR DB ROUTERS...",
+        "PULLING 10-K / 10-Q SEMANTIC NODES...",
+        "SCANNING AAPL SENTIMENT GRADIENTS...",
+        "COMPUTING BLACKWELL ORDERS SKEW...",
+        "COMPILING VOLATILITY EXPECTED SHIFTS...",
+        "SYNCHRONIZING PORTFOLIO LIQUIDITY...",
+        "YIELDING PREDICTION SIGNALS FOR J-Q6...",
       ];
 
       const interval = setInterval(() => {
         setTelemetry((prev) => {
           if (prev.length >= 6) {
-            return [...prev.slice(1), logs[Math.floor(Math.random() * logs.length)]];
+            return [
+              ...prev.slice(1),
+              logs[Math.floor(Math.random() * logs.length)],
+            ];
           }
           return [...prev, logs[prev.length]];
         });
@@ -70,7 +69,10 @@ export default function Loader({ onComplete }: LoaderProps) {
             clearInterval(interval);
             return 98.4;
           }
-          return Math.min(98.4, Number((prev + Math.random() * 8 + 3).toFixed(1)));
+          return Math.min(
+            98.4,
+            Number((prev + Math.random() * 8 + 3).toFixed(1)),
+          );
         });
       }, 50);
       return () => clearInterval(interval);
@@ -82,12 +84,20 @@ export default function Loader({ onComplete }: LoaderProps) {
       {/* Background visual texture */}
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:16px_16px]"></div>
       <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-transparent via-navy-900/40 to-navy-950"></div>
-      
+
       {/* Telemetry stream running very fast on top and bottom */}
       <div className="absolute top-0 left-0 right-0 h-10 border-b border-navy-800/60 bg-navy-950/80 flex items-center overflow-hidden whitespace-nowrap text-[10px] text-slate-500 tracking-wider">
         <div className="animate-marquee inline-flex gap-8 px-4">
-          <span>AAPL +1.02% (2.84T) // NVDA +2.42% (2.37T) // MSFT -0.56% (3.09T) // AMZN +0.48% (1.85T) // TSLA -2.92% (571.2B) // META -1.75% (1.21T) // GOOGL +0.67% (2.14T)</span>
-          <span>AAPL +1.02% (2.84T) // NVDA +2.42% (2.37T) // MSFT -0.56% (3.09T) // AMZN +0.48% (1.85T) // TSLA -2.92% (571.2B) // META -1.75% (1.21T) // GOOGL +0.67% (2.14T)</span>
+          <span>
+            AAPL +1.02% (2.84T) // NVDA +2.42% (2.37T) // MSFT -0.56% (3.09T) //
+            AMZN +0.48% (1.85T) // TSLA -2.92% (571.2B) // META -1.75% (1.21T)
+            // GOOGL +0.67% (2.14T)
+          </span>
+          <span>
+            AAPL +1.02% (2.84T) // NVDA +2.42% (2.37T) // MSFT -0.56% (3.09T) //
+            AMZN +0.48% (1.85T) // TSLA -2.92% (571.2B) // META -1.75% (1.21T)
+            // GOOGL +0.67% (2.14T)
+          </span>
         </div>
       </div>
 
@@ -103,12 +113,12 @@ export default function Loader({ onComplete }: LoaderProps) {
             {/* Pulsing Outer Ring */}
             <motion.div
               animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 15, ease: 'linear' }}
+              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
               className="absolute inset-[-4px] rounded-full border-t-2 border-gold-500/50 border-r-2 border-transparent"
             ></motion.div>
             <Compass className="w-9 h-9 text-gold-500" strokeWidth={1.5} />
           </div>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -121,9 +131,10 @@ export default function Loader({ onComplete }: LoaderProps) {
         {/* Console logging */}
         <div className="w-full h-36 border border-navy-800/60 rounded bg-navy-900/30 backdrop-blur-md p-4 overflow-hidden relative flex flex-col justify-end text-[11px] leading-relaxed text-slate-400">
           <div className="absolute top-0 right-0 p-2 text-[9px] text-navy-700 font-bold flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span> SEC_FEED_LIVE
+            <span className="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>{" "}
+            SEC_FEED_LIVE
           </div>
-          
+
           <div className="flex flex-col gap-1 items-start text-left overflow-y-hidden">
             {telemetry.map((log, index) => (
               <motion.div
@@ -133,7 +144,15 @@ export default function Loader({ onComplete }: LoaderProps) {
                 className="flex items-center gap-2"
               >
                 <Terminal className="w-3.5 h-3.5 text-gold-500 shrink-0" />
-                <span className={log.includes('INITIALIZING') ? 'text-gold-500 font-semibold' : ''}>{log}</span>
+                <span
+                  className={
+                    log.includes("INITIALIZING")
+                      ? "text-gold-500 font-semibold"
+                      : ""
+                  }
+                >
+                  {log}
+                </span>
               </motion.div>
             ))}
           </div>
@@ -150,15 +169,18 @@ export default function Loader({ onComplete }: LoaderProps) {
             >
               <div className="w-full flex justify-between items-end mb-2 text-xs tracking-wider">
                 <span className="text-slate-500 flex items-center gap-1.5 font-sans">
-                  <Cpu className="w-3.5 h-3.5 text-gold-500 shrink-0" /> COGNITIVE ENGINE SKEW
+                  <Cpu className="w-3.5 h-3.5 text-gold-500 shrink-0" />{" "}
+                  COGNITIVE ENGINE SKEW
                 </span>
-                <span className="text-gold-500 font-bold font-sans text-sm">{confidence}% CONFIDENCE</span>
+                <span className="text-gold-500 font-bold font-sans text-sm">
+                  {confidence}% CONFIDENCE
+                </span>
               </div>
               <div className="w-full h-1.5 bg-navy-900 rounded-full overflow-hidden border border-navy-800/50">
                 <motion.div
-                  initial={{ width: '0%' }}
+                  initial={{ width: "0%" }}
                   animate={{ width: `${confidence}%` }}
-                  transition={{ ease: 'easeOut', duration: 0.8 }}
+                  transition={{ ease: "easeOut", duration: 0.8 }}
                   className="h-full bg-gradient-to-r from-gold-700 to-gold-500"
                 ></motion.div>
               </div>
@@ -174,7 +196,8 @@ export default function Loader({ onComplete }: LoaderProps) {
               animate={{ opacity: 1 }}
               className="mt-6 flex items-center gap-2 text-[10px] text-emerald-500 tracking-widest font-semibold"
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 animate-pulse" /> PREDICTION SYSTEM SECURED & ACTIVE
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 animate-pulse" />{" "}
+              PREDICTION SYSTEM SECURED & ACTIVE
             </motion.div>
           )}
         </AnimatePresence>
@@ -182,9 +205,18 @@ export default function Loader({ onComplete }: LoaderProps) {
 
       {/* Telemetry stream running very fast on bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-10 border-t border-navy-800/60 bg-navy-950/80 flex items-center overflow-hidden whitespace-nowrap text-[10px] text-slate-500 tracking-wider">
-        <div className="animate-marquee inline-flex gap-8 px-4" style={{ animationDirection: 'reverse' }}>
-          <span>SYSTEM // OK // TELEMETRY: 60FPS // ENGINE_PORT_STABLE_443 // SSL_SECURED_ACTIVE // DATASET: V8.4.2 // COMPILING REPORT CACHE...</span>
-          <span>SYSTEM // OK // TELEMETRY: 60FPS // ENGINE_PORT_STABLE_443 // SSL_SECURED_ACTIVE // DATASET: V8.4.2 // COMPILING REPORT CACHE...</span>
+        <div
+          className="animate-marquee inline-flex gap-8 px-4"
+          style={{ animationDirection: "reverse" }}
+        >
+          <span>
+            SYSTEM // OK // TELEMETRY: 60FPS // ENGINE_PORT_STABLE_443 //
+            SSL_SECURED_ACTIVE // DATASET: V8.4.2 // COMPILING REPORT CACHE...
+          </span>
+          <span>
+            SYSTEM // OK // TELEMETRY: 60FPS // ENGINE_PORT_STABLE_443 //
+            SSL_SECURED_ACTIVE // DATASET: V8.4.2 // COMPILING REPORT CACHE...
+          </span>
         </div>
       </div>
     </div>

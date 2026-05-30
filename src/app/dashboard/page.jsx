@@ -1,35 +1,34 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Bell, ShieldAlert, X, Terminal } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Bell, X, Terminal } from "lucide-react";
 
 // Components
-import Sidebar, { DashboardTab } from '../../components/dashboard/Sidebar';
-import DashboardHome from '../../components/dashboard/DashboardHome';
-import StockAnalysis from '../../components/dashboard/StockAnalysis';
-import EarningsCalendar from '../../components/dashboard/EarningsCalendar';
-import Watchlist from '../../components/dashboard/Watchlist';
-import AlertsConfig from '../../components/dashboard/AlertsConfig';
-import PortfolioSim from '../../components/dashboard/PortfolioSim';
-import ResearchHub from '../../components/dashboard/ResearchHub';
-import AIAssistant from '../../components/dashboard/AIAssistant';
-import AIReport from '../../components/dashboard/AIReport';
-import AdminConsole from '../../components/dashboard/AdminConsole';
-import SettingsPanel from '../../components/dashboard/SettingsPanel';
+import Sidebar from "../../components/dashboard/Sidebar";
+import DashboardHome from "../../components/dashboard/DashboardHome";
+import StockAnalysis from "../../components/dashboard/StockAnalysis";
+import EarningsCalendar from "../../components/dashboard/EarningsCalendar";
+import Watchlist from "../../components/dashboard/Watchlist";
+import AlertsConfig from "../../components/dashboard/AlertsConfig";
+import PortfolioSim from "../../components/dashboard/PortfolioSim";
+import ResearchHub from "../../components/dashboard/ResearchHub";
+import AIAssistant from "../../components/dashboard/AIAssistant";
+import AIReport from "../../components/dashboard/AIReport";
+import AdminConsole from "../../components/dashboard/AdminConsole";
+import SettingsPanel from "../../components/dashboard/SettingsPanel";
 
 export default function DashboardRouter() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<DashboardTab>('dashboard');
+  const [activeTab, setActiveTab] = useState("dashboard");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [selectedTicker, setSelectedTicker] = useState('AAPL');
-  
+  const [selectedTicker, setSelectedTicker] = useState("AAPL");
   // Floating Toast State
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState(null);
 
   // Triggering the custom premium toast
-  const triggerGlobalToast = (message: string) => {
+  const triggerGlobalToast = (message) => {
     setToastMessage(message);
   };
 
@@ -43,66 +42,54 @@ export default function DashboardRouter() {
     }
   }, [toastMessage]);
 
-  const handleSearchStock = (ticker: string) => {
+  const handleSearchStock = (ticker) => {
     setSelectedTicker(ticker);
-    setActiveTab('predictions');
+    setActiveTab("predictions");
   };
 
-  const handleNavigateTab = (tab: DashboardTab) => {
+  const handleNavigateTab = (tab) => {
     setActiveTab(tab);
   };
 
   const handleLogout = () => {
     // Graceful routing to landing page
-    router.push('/');
+    router.push("/");
   };
 
   // Switch panel content based on active tab state
   const renderPanelContent = () => {
     switch (activeTab) {
-      case 'dashboard':
+      case "dashboard":
         return (
-          <DashboardHome 
-            onSearchStock={handleSearchStock} 
-            onNavigateTab={handleNavigateTab} 
+          <DashboardHome
+            onSearchStock={handleSearchStock}
+            onNavigateTab={handleNavigateTab}
           />
         );
-      case 'predictions':
+      case "predictions":
         return (
-          <StockAnalysis 
-            initialTicker={selectedTicker} 
-            onNavigateTab={handleNavigateTab} 
+          <StockAnalysis
+            initialTicker={selectedTicker}
+            onNavigateTab={handleNavigateTab}
           />
         );
-      case 'calendar':
-        return (
-          <EarningsCalendar 
-            onSearchStock={handleSearchStock} 
-          />
-        );
-      case 'watchlist':
-        return (
-          <Watchlist 
-            onSearchStock={handleSearchStock} 
-          />
-        );
-      case 'alerts':
-        return (
-          <AlertsConfig 
-            onTriggerGlobalAlert={triggerGlobalToast} 
-          />
-        );
-      case 'simulator':
+      case "calendar":
+        return <EarningsCalendar onSearchStock={handleSearchStock} />;
+      case "watchlist":
+        return <Watchlist onSearchStock={handleSearchStock} />;
+      case "alerts":
+        return <AlertsConfig onTriggerGlobalAlert={triggerGlobalToast} />;
+      case "simulator":
         return <PortfolioSim />;
-      case 'research':
+      case "research":
         return <ResearchHub />;
-      case 'assistant':
+      case "assistant":
         return <AIAssistant />;
-      case 'reports':
+      case "reports":
         return <AIReport />;
-      case 'admin':
+      case "admin":
         return <AdminConsole />;
-      case 'settings':
+      case "settings":
         return <SettingsPanel />;
       default:
         return (
@@ -125,22 +112,25 @@ export default function DashboardRouter() {
             initial={{ opacity: 0, y: -50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+            transition={{ type: "spring", stiffness: 350, damping: 25 }}
             className="fixed top-6 left-1/2 translate-x-[-50%] z-50 w-full max-w-lg px-4"
           >
             <div className="glass-panel rounded-2xl border-2 border-gold-500/20 shadow-premium p-4 flex gap-3.5 items-start bg-white/95 text-slate-800">
               <div className="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
                 <Bell className="w-4.5 h-4.5 text-gold-500 animate-bounce" />
               </div>
-              
+
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold uppercase tracking-widest">
-                  <Terminal className="w-3.5 h-3.5 text-gold-500 shrink-0" /> SECURITY TELEMETRY BROADCAST
+                  <Terminal className="w-3.5 h-3.5 text-gold-500 shrink-0" />{" "}
+                  SECURITY TELEMETRY BROADCAST
                 </div>
-                <p className="text-xs font-bold text-slate-850 mt-1 leading-relaxed">{toastMessage}</p>
+                <p className="text-xs font-bold text-slate-850 mt-1 leading-relaxed">
+                  {toastMessage}
+                </p>
               </div>
 
-              <button 
+              <button
                 onClick={() => setToastMessage(null)}
                 className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-colors shrink-0"
               >
@@ -152,7 +142,7 @@ export default function DashboardRouter() {
       </AnimatePresence>
 
       {/* Sidebar Navigation */}
-      <Sidebar 
+      <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         collapsed={sidebarCollapsed}

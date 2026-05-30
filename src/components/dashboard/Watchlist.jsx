@@ -1,37 +1,62 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Plus, Trash2, ArrowUpRight, ArrowDownRight, Compass, ShieldAlert, Cpu } from 'lucide-react';
-import { stocks } from '../../shared/demoData';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Eye,
+  Plus,
+  Trash2,
+  ArrowUpRight,
+  ArrowDownRight,
+  Cpu,
+} from "lucide-react";
+import { stocks } from "../../shared/demoData";
 
-interface WatchlistItem {
-  ticker: string;
-  name: string;
-  price: number;
-  changePercent: number;
-  aiRecommendation: string;
-  confidence: number;
-}
-
-export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: string) => void }) {
-  const [watchlist, setWatchlist] = useState<WatchlistItem[]>([
-    { ticker: 'AAPL', name: 'Apple Inc.', price: 182.42, changePercent: 1.02, aiRecommendation: 'BUY', confidence: 94.2 },
-    { ticker: 'NVDA', name: 'NVIDIA Corporation', price: 948.75, changePercent: 2.42, aiRecommendation: 'BUY', confidence: 97.8 },
-    { ticker: 'MSFT', name: 'Microsoft Corp.', price: 415.60, changePercent: -0.56, aiRecommendation: 'BUY', confidence: 96.5 },
-    { ticker: 'TSLA', name: 'Tesla, Inc.', price: 179.25, changePercent: -2.92, aiRecommendation: 'SELL', confidence: 78.5 }
+export default function Watchlist({ onSearchStock }) {
+  const [watchlist, setWatchlist] = useState([
+    {
+      ticker: "AAPL",
+      name: "Apple Inc.",
+      price: 182.42,
+      changePercent: 1.02,
+      aiRecommendation: "BUY",
+      confidence: 94.2,
+    },
+    {
+      ticker: "NVDA",
+      name: "NVIDIA Corporation",
+      price: 948.75,
+      changePercent: 2.42,
+      aiRecommendation: "BUY",
+      confidence: 97.8,
+    },
+    {
+      ticker: "MSFT",
+      name: "Microsoft Corp.",
+      price: 415.6,
+      changePercent: -0.56,
+      aiRecommendation: "BUY",
+      confidence: 96.5,
+    },
+    {
+      ticker: "TSLA",
+      name: "Tesla, Inc.",
+      price: 179.25,
+      changePercent: -2.92,
+      aiRecommendation: "SELL",
+      confidence: 78.5,
+    },
   ]);
-  
-  const [newTicker, setNewTicker] = useState('');
+  const [newTicker, setNewTicker] = useState("");
 
-  const handleAdd = (e: React.FormEvent) => {
+  const handleAdd = (e) => {
     e.preventDefault();
     const query = newTicker.toUpperCase().trim();
     if (!query) return;
 
     if (watchlist.some((item) => item.ticker === query)) {
-      alert('Asset is already on your watchlist!');
-      setNewTicker('');
+      alert("Asset is already on your watchlist!");
+      setNewTicker("");
       return;
     }
 
@@ -45,16 +70,18 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
           price: stock.price,
           changePercent: stock.changePercent,
           aiRecommendation: stock.aiRecommendation,
-          confidence: stock.confidenceScore
-        }
+          confidence: stock.confidenceScore,
+        },
       ]);
-      setNewTicker('');
+      setNewTicker("");
     } else {
-      alert(`Asset "${query}" is not supported in this client demo. Available tickers: AAPL, MSFT, NVDA, AMZN, META, GOOGL, TSLA`);
+      alert(
+        `Asset "${query}" is not supported in this client demo. Available tickers: AAPL, MSFT, NVDA, AMZN, META, GOOGL, TSLA`,
+      );
     }
   };
 
-  const handleRemove = (ticker: string) => {
+  const handleRemove = (ticker) => {
     setWatchlist((prev) => prev.filter((item) => item.ticker !== ticker));
   };
 
@@ -63,8 +90,13 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
       {/* Header and Add form */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Active Watchlists & Monitors</h1>
-          <p className="text-xs text-slate-500 mt-1">Real-time alert monitoring queue for designated equities and derivatives.</p>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+            Active Watchlists & Monitors
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Real-time alert monitoring queue for designated equities and
+            derivatives.
+          </p>
         </div>
 
         {/* Add Ticker Form */}
@@ -76,6 +108,7 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
             onChange={(e) => setNewTicker(e.target.value)}
             className="px-3.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-400 transition-all shadow-sm w-full md:w-44"
           />
+
           <button
             type="submit"
             className="bg-slate-900 hover:bg-slate-800 text-slate-100 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm shrink-0 flex items-center gap-1.5 transition-colors"
@@ -117,27 +150,42 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
                     >
                       {item.ticker}
                     </button>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      item.aiRecommendation === 'BUY'
-                        ? 'bg-emerald-50 text-emerald-600'
-                        : item.aiRecommendation === 'HOLD'
-                        ? 'bg-amber-50 text-amber-600'
-                        : 'bg-rose-50 text-rose-600'
-                    }`}>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        item.aiRecommendation === "BUY"
+                          ? "bg-emerald-50 text-emerald-600"
+                          : item.aiRecommendation === "HOLD"
+                            ? "bg-amber-50 text-amber-600"
+                            : "bg-rose-50 text-rose-600"
+                      }`}
+                    >
                       {item.aiRecommendation}
                     </span>
                   </div>
-                  
-                  <div className="text-[10px] text-slate-400 mt-0.5 font-medium">{item.name}</div>
-                  
+
+                  <div className="text-[10px] text-slate-400 mt-0.5 font-medium">
+                    {item.name}
+                  </div>
+
                   {/* Price info */}
                   <div className="mt-4 flex justify-between items-baseline">
-                    <div className="text-xl font-bold text-slate-800 tracking-tight">${item.price.toFixed(2)}</div>
-                    <div className={`text-[11px] font-bold flex items-center gap-0.5 ${
-                      isGain ? 'text-emerald-600' : 'text-rose-500'
-                    }`}>
-                      {isGain ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownRight className="w-3.5 h-3.5" />}
-                      <span>{isGain ? '+' : ''}{item.changePercent.toFixed(2)}%</span>
+                    <div className="text-xl font-bold text-slate-800 tracking-tight">
+                      ${item.price.toFixed(2)}
+                    </div>
+                    <div
+                      className={`text-[11px] font-bold flex items-center gap-0.5 ${
+                        isGain ? "text-emerald-600" : "text-rose-500"
+                      }`}
+                    >
+                      {isGain ? (
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      ) : (
+                        <ArrowDownRight className="w-3.5 h-3.5" />
+                      )}
+                      <span>
+                        {isGain ? "+" : ""}
+                        {item.changePercent.toFixed(2)}%
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -147,7 +195,9 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
                   <span className="flex items-center gap-1">
                     <Cpu className="w-3 h-3 text-gold-600" /> AI Confidence
                   </span>
-                  <span className="font-bold text-gold-700 font-mono">{item.confidence}%</span>
+                  <span className="font-bold text-gold-700 font-mono">
+                    {item.confidence}%
+                  </span>
                 </div>
               </motion.div>
             );
@@ -157,8 +207,12 @@ export default function Watchlist({ onSearchStock }: { onSearchStock: (ticker: s
         {watchlist.length === 0 && (
           <div className="col-span-full py-16 bg-slate-50 rounded-xl border border-slate-200/50 flex flex-col items-center justify-center text-center px-6">
             <Eye className="w-8 h-8 text-slate-300 mb-3" />
-            <div className="text-xs font-bold text-slate-700">Watchlist is currently empty</div>
-            <div className="text-[10px] text-slate-400 mt-1.5">Add a ticker using the form at the top right to start tracking.</div>
+            <div className="text-xs font-bold text-slate-700">
+              Watchlist is currently empty
+            </div>
+            <div className="text-[10px] text-slate-400 mt-1.5">
+              Add a ticker using the form at the top right to start tracking.
+            </div>
           </div>
         )}
       </div>

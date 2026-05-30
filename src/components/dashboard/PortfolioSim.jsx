@@ -1,33 +1,42 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Wallet, ArrowUpRight, ArrowDownRight, Compass, ShieldCheck, HelpCircle, CheckCircle2, RotateCcw } from 'lucide-react';
-import { stocks } from '../../shared/demoData';
-
-interface Holding {
-  ticker: string;
-  name: string;
-  shares: number;
-  avgCost: number;
-  currentPrice: number;
-}
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Wallet,
+  ArrowUpRight,
+  ArrowDownRight,
+  CheckCircle2,
+  RotateCcw,
+} from "lucide-react";
+import { stocks } from "../../shared/demoData";
 
 export default function PortfolioSim() {
-  const [cash, setCash] = useState<number>(615820);
-  const [holdings, setHoldings] = useState<Holding[]>([
-    { ticker: 'AAPL', name: 'Apple Inc.', shares: 1000, avgCost: 175.20, currentPrice: 182.42 },
-    { ticker: 'NVDA', name: 'NVIDIA Corporation', shares: 500, avgCost: 902.50, currentPrice: 948.75 }
+  const [cash, setCash] = useState(615820);
+  const [holdings, setHoldings] = useState([
+    {
+      ticker: "AAPL",
+      name: "Apple Inc.",
+      shares: 1000,
+      avgCost: 175.2,
+      currentPrice: 182.42,
+    },
+    {
+      ticker: "NVDA",
+      name: "NVIDIA Corporation",
+      shares: 500,
+      avgCost: 902.5,
+      currentPrice: 948.75,
+    },
   ]);
 
   // Form State
-  const [tradeType, setTradeType] = useState<'BUY' | 'SELL'>('BUY');
-  const [selectedTicker, setSelectedTicker] = useState<string>('AAPL');
-  const [sharesInput, setSharesInput] = useState<number>(10);
-  
+  const [tradeType, setTradeType] = useState("BUY");
+  const [selectedTicker, setSelectedTicker] = useState("AAPL");
+  const [sharesInput, setSharesInput] = useState(10);
   // Feedback States
-  const [tradeSuccessMsg, setTradeSuccessMsg] = useState<string | null>(null);
-  const [tradeErrorMsg, setTradeErrorMsg] = useState<string | null>(null);
+  const [tradeSuccessMsg, setTradeSuccessMsg] = useState(null);
+  const [tradeErrorMsg, setTradeErrorMsg] = useState(null);
 
   // Constants
   const currentStock = stocks[selectedTicker] || stocks.AAPL;
@@ -41,24 +50,30 @@ export default function PortfolioSim() {
   }, 0);
 
   const totalPortfolioValue = cash + holdingsValue;
-  const totalCostBasis = holdings.reduce((sum, h) => sum + h.shares * h.avgCost, 0);
+  const totalCostBasis = holdings.reduce(
+    (sum, h) => sum + h.shares * h.avgCost,
+    0,
+  );
   const totalGainLoss = holdingsValue - totalCostBasis;
-  const totalGainLossPercent = totalCostBasis > 0 ? (totalGainLoss / totalCostBasis) * 100 : 0;
+  const totalGainLossPercent =
+    totalCostBasis > 0 ? (totalGainLoss / totalCostBasis) * 100 : 0;
 
-  const handleTrade = (e: React.FormEvent) => {
+  const handleTrade = (e) => {
     e.preventDefault();
     setTradeSuccessMsg(null);
     setTradeErrorMsg(null);
 
     const shares = Number(sharesInput);
     if (isNaN(shares) || shares <= 0) {
-      setTradeErrorMsg('Please specify a positive integer value of shares.');
+      setTradeErrorMsg("Please specify a positive integer value of shares.");
       return;
     }
 
-    if (tradeType === 'BUY') {
+    if (tradeType === "BUY") {
       if (transactionTotal > cash) {
-        setTradeErrorMsg(`Insufficient simulated cash. Order requires $${transactionTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })} but you only have $${cash.toLocaleString(undefined, { minimumFractionDigits: 2 })}.`);
+        setTradeErrorMsg(
+          `Insufficient simulated cash. Order requires $${transactionTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })} but you only have $${cash.toLocaleString(undefined, { minimumFractionDigits: 2 })}.`,
+        );
         return;
       }
 
@@ -70,12 +85,13 @@ export default function PortfolioSim() {
         const existing = prev.find((h) => h.ticker === selectedTicker);
         if (existing) {
           const totalShares = existing.shares + shares;
-          const totalCost = (existing.shares * existing.avgCost) + transactionTotal;
+          const totalCost =
+            existing.shares * existing.avgCost + transactionTotal;
           const avgCost = totalCost / totalShares;
           return prev.map((h) =>
             h.ticker === selectedTicker
               ? { ...h, shares: totalShares, avgCost, currentPrice }
-              : h
+              : h,
           );
         } else {
           return [
@@ -85,18 +101,22 @@ export default function PortfolioSim() {
               name: currentStock.name,
               shares,
               avgCost: currentPrice,
-              currentPrice
-            }
+              currentPrice,
+            },
           ];
         }
       });
 
-      setTradeSuccessMsg(`Simulated BUY Order filled: Bought ${shares} shares of ${selectedTicker} at $${currentPrice.toFixed(2)}.`);
+      setTradeSuccessMsg(
+        `Simulated BUY Order filled: Bought ${shares} shares of ${selectedTicker} at $${currentPrice.toFixed(2)}.`,
+      );
     } else {
       // SELL trade
       const existing = holdings.find((h) => h.ticker === selectedTicker);
       if (!existing || existing.shares < shares) {
-        setTradeErrorMsg(`Insufficient holding shares. You only own ${existing ? existing.shares : 0} shares of ${selectedTicker} but requested to sell ${shares}.`);
+        setTradeErrorMsg(
+          `Insufficient holding shares. You only own ${existing ? existing.shares : 0} shares of ${selectedTicker} but requested to sell ${shares}.`,
+        );
         return;
       }
 
@@ -116,15 +136,21 @@ export default function PortfolioSim() {
           .filter((h) => h.shares > 0);
       });
 
-      setTradeSuccessMsg(`Simulated SELL Order filled: Sold ${shares} shares of ${selectedTicker} at $${currentPrice.toFixed(2)}.`);
+      setTradeSuccessMsg(
+        `Simulated SELL Order filled: Sold ${shares} shares of ${selectedTicker} at $${currentPrice.toFixed(2)}.`,
+      );
     }
   };
 
   const resetPortfolio = () => {
-    if (window.confirm('Reset portfolio to initial simulated cash balance ($1,000,000)?')) {
+    if (
+      window.confirm(
+        "Reset portfolio to initial simulated cash balance ($1,000,000)?",
+      )
+    ) {
       setCash(1000000);
       setHoldings([]);
-      setTradeSuccessMsg('Portfolio reset successfully.');
+      setTradeSuccessMsg("Portfolio reset successfully.");
       setTradeErrorMsg(null);
     }
   };
@@ -134,8 +160,13 @@ export default function PortfolioSim() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Portfolio Sandbox Simulator</h1>
-          <p className="text-xs text-slate-500 mt-1">Simulated paper trading terminal for testing quantitative predictions and catalyst signals risk-free.</p>
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+            Portfolio Sandbox Simulator
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Simulated paper trading terminal for testing quantitative
+            predictions and catalyst signals risk-free.
+          </p>
         </div>
         <button
           onClick={resetPortfolio}
@@ -148,39 +179,78 @@ export default function PortfolioSim() {
       {/* Stats Summary Panel */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="bg-slate-900 text-slate-100 p-5 rounded-xl border border-slate-900 shadow-card flex flex-col justify-between">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Net Worth</span>
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            Total Net Worth
+          </span>
           <div className="text-2xl font-black mt-3 tracking-tight">
-            ${totalPortfolioValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            $
+            {totalPortfolioValue.toLocaleString(undefined, {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
           </div>
-          <span className="text-[9px] text-slate-500 mt-1 font-mono uppercase">CASH + ASSET LIQUIDITY</span>
+          <span className="text-[9px] text-slate-500 mt-1 font-mono uppercase">
+            CASH + ASSET LIQUIDITY
+          </span>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/60 shadow-card flex flex-col justify-between">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Unallocated Cash</span>
+          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+            Unallocated Cash
+          </span>
           <div className="text-2xl font-bold text-slate-900 mt-3 tracking-tight">
-            ${cash.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            $
+            {cash.toLocaleString(undefined, {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
           </div>
-          <span className="text-[9px] text-slate-400 mt-1 font-mono uppercase">LIQUID FUNDS</span>
+          <span className="text-[9px] text-slate-400 mt-1 font-mono uppercase">
+            LIQUID FUNDS
+          </span>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/60 shadow-card flex flex-col justify-between">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Securities Value</span>
+          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+            Securities Value
+          </span>
           <div className="text-2xl font-bold text-slate-900 mt-3 tracking-tight">
-            ${holdingsValue.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+            $
+            {holdingsValue.toLocaleString(undefined, {
+              minimumFractionDigits: 2,
+            })}
           </div>
-          <span className="text-[9px] text-slate-400 mt-1 font-mono uppercase">EQUITIES EXPOSURE</span>
+          <span className="text-[9px] text-slate-400 mt-1 font-mono uppercase">
+            EQUITIES EXPOSURE
+          </span>
         </div>
 
         <div className="bg-white p-5 rounded-xl border border-slate-200/60 shadow-card flex flex-col justify-between">
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Simulated Gain / Loss</span>
-          <div className={`text-2xl font-bold mt-3 tracking-tight flex items-center gap-1.5 ${
-            totalGainLoss >= 0 ? 'text-emerald-600' : 'text-rose-600'
-          }`}>
-            {totalGainLoss >= 0 ? <ArrowUpRight className="w-6 h-6 shrink-0" /> : <ArrowDownRight className="w-6 h-6 shrink-0" />}
-            <span>${Math.abs(totalGainLoss).toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+            Simulated Gain / Loss
+          </span>
+          <div
+            className={`text-2xl font-bold mt-3 tracking-tight flex items-center gap-1.5 ${
+              totalGainLoss >= 0 ? "text-emerald-600" : "text-rose-600"
+            }`}
+          >
+            {totalGainLoss >= 0 ? (
+              <ArrowUpRight className="w-6 h-6 shrink-0" />
+            ) : (
+              <ArrowDownRight className="w-6 h-6 shrink-0" />
+            )}
+            <span>
+              $
+              {Math.abs(totalGainLoss).toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+              })}
+            </span>
           </div>
-          <span className={`text-[9px] font-bold uppercase ${totalGainLoss >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>
-            {totalGainLoss >= 0 ? '+' : ''}{totalGainLossPercent.toFixed(2)}% RETURNS
+          <span
+            className={`text-[9px] font-bold uppercase ${totalGainLoss >= 0 ? "text-emerald-600" : "text-rose-500"}`}
+          >
+            {totalGainLoss >= 0 ? "+" : ""}
+            {totalGainLossPercent.toFixed(2)}% RETURNS
           </span>
         </div>
       </div>
@@ -191,7 +261,9 @@ export default function PortfolioSim() {
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/60 shadow-card overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-200/60 bg-slate-50/50 flex items-center gap-2">
             <Wallet className="w-4 h-4 text-slate-400" />
-            <span className="text-sm font-semibold text-slate-800">Current Portfolio Holdings</span>
+            <span className="text-sm font-semibold text-slate-800">
+              Current Portfolio Holdings
+            </span>
           </div>
 
           <div className="overflow-x-auto">
@@ -214,12 +286,18 @@ export default function PortfolioSim() {
                   const costBasis = h.shares * h.avgCost;
                   const gain = mktVal - costBasis;
                   const gainP = costBasis > 0 ? (gain / costBasis) * 100 : 0;
-                  
                   return (
-                    <tr key={h.ticker} className="hover:bg-slate-50/40 transition-colors">
+                    <tr
+                      key={h.ticker}
+                      className="hover:bg-slate-50/40 transition-colors"
+                    >
                       <td className="py-4 px-5">
-                        <div className="font-bold text-slate-900">{h.ticker}</div>
-                        <div className="text-[10px] text-slate-400 mt-0.5">{h.name}</div>
+                        <div className="font-bold text-slate-900">
+                          {h.ticker}
+                        </div>
+                        <div className="text-[10px] text-slate-400 mt-0.5">
+                          {h.name}
+                        </div>
                       </td>
                       <td className="py-4 px-5 text-right font-mono font-bold text-slate-800">
                         {h.shares}
@@ -231,12 +309,22 @@ export default function PortfolioSim() {
                         ${currentPrice.toFixed(2)}
                       </td>
                       <td className="py-4 px-5 text-right font-mono font-bold text-slate-800">
-                        ${mktVal.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                        $
+                        {mktVal.toLocaleString(undefined, {
+                          minimumFractionDigits: 2,
+                        })}
                       </td>
-                      <td className={`py-4 px-5 text-right font-mono font-bold ${
-                        gain >= 0 ? 'text-emerald-500' : 'text-rose-500'
-                      }`}>
-                        {gain >= 0 ? '+' : ''}{gain.toLocaleString(undefined, { maximumFractionDigits: 0 })} ({gain >= 0 ? '+' : ''}{gainP.toFixed(1)}%)
+                      <td
+                        className={`py-4 px-5 text-right font-mono font-bold ${
+                          gain >= 0 ? "text-emerald-500" : "text-rose-500"
+                        }`}
+                      >
+                        {gain >= 0 ? "+" : ""}
+                        {gain.toLocaleString(undefined, {
+                          maximumFractionDigits: 0,
+                        })}{" "}
+                        ({gain >= 0 ? "+" : ""}
+                        {gainP.toFixed(1)}%)
                       </td>
                     </tr>
                   );
@@ -244,8 +332,12 @@ export default function PortfolioSim() {
 
                 {holdings.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400 font-medium">
-                      No open positions. Use the Trade Desk panel to execute a trade.
+                    <td
+                      colSpan={6}
+                      className="py-12 text-center text-slate-400 font-medium"
+                    >
+                      No open positions. Use the Trade Desk panel to execute a
+                      trade.
                     </td>
                   </tr>
                 )}
@@ -265,22 +357,22 @@ export default function PortfolioSim() {
             <div className="grid grid-cols-2 gap-2 bg-slate-50 p-1 border border-slate-150 rounded-lg">
               <button
                 type="button"
-                onClick={() => setTradeType('BUY')}
+                onClick={() => setTradeType("BUY")}
                 className={`py-1.5 text-xs font-bold rounded-md transition-all ${
-                  tradeType === 'BUY'
-                    ? 'bg-slate-900 text-slate-100 shadow-card'
-                    : 'text-slate-500 hover:text-slate-900'
+                  tradeType === "BUY"
+                    ? "bg-slate-900 text-slate-100 shadow-card"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 BUY ORDER
               </button>
               <button
                 type="button"
-                onClick={() => setTradeType('SELL')}
+                onClick={() => setTradeType("SELL")}
                 className={`py-1.5 text-xs font-bold rounded-md transition-all ${
-                  tradeType === 'SELL'
-                    ? 'bg-slate-900 text-slate-100 shadow-card'
-                    : 'text-slate-500 hover:text-slate-900'
+                  tradeType === "SELL"
+                    ? "bg-slate-900 text-slate-100 shadow-card"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 SELL ORDER
@@ -289,7 +381,9 @@ export default function PortfolioSim() {
 
             {/* Ticker Selector */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-slate-400 uppercase">Asset Symbol</label>
+              <label className="text-[10px] font-bold text-slate-400 uppercase">
+                Asset Symbol
+              </label>
               <select
                 value={selectedTicker}
                 onChange={(e) => setSelectedTicker(e.target.value)}
@@ -305,12 +399,16 @@ export default function PortfolioSim() {
 
             {/* Shares input */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-slate-400 uppercase">Number of Shares</label>
+              <label className="text-[10px] font-bold text-slate-400 uppercase">
+                Number of Shares
+              </label>
               <input
                 type="number"
                 min="1"
                 value={sharesInput}
-                onChange={(e) => setSharesInput(Math.max(1, parseInt(e.target.value) || 1))}
+                onChange={(e) =>
+                  setSharesInput(Math.max(1, parseInt(e.target.value) || 1))
+                }
                 className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:outline-none focus:border-slate-400 font-semibold font-mono"
               />
             </div>
@@ -319,11 +417,18 @@ export default function PortfolioSim() {
             <div className="p-3 border border-slate-100 rounded-lg bg-slate-50/50 flex flex-col gap-1.5 text-[11px]">
               <div className="flex justify-between items-center text-slate-400">
                 <span>Asset Price:</span>
-                <span className="font-semibold text-slate-800">${currentPrice.toFixed(2)}</span>
+                <span className="font-semibold text-slate-800">
+                  ${currentPrice.toFixed(2)}
+                </span>
               </div>
               <div className="flex justify-between items-center text-slate-400 font-bold border-t border-slate-100 pt-1.5 mt-0.5">
                 <span>Order Value:</span>
-                <span className="text-slate-900 font-mono">${transactionTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                <span className="text-slate-900 font-mono">
+                  $
+                  {transactionTotal.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
               </div>
             </div>
 
@@ -353,9 +458,7 @@ export default function PortfolioSim() {
                 className="p-3 border border-emerald-100 rounded-lg bg-emerald-50 text-[10px] leading-relaxed text-emerald-700 font-semibold mt-4 flex items-start gap-2"
               >
                 <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
-                <div>
-                  {tradeSuccessMsg}
-                </div>
+                <div>{tradeSuccessMsg}</div>
               </motion.div>
             )}
           </AnimatePresence>
